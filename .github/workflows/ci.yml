@@ -1,0 +1,31 @@
+name: ci pipeline
+
+# on defines the events that will trigger the workflow. In this case,definned in jobs
+on:
+  push:
+    branches: -main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+# jobs define a collection of steps that will be executed as part of the workflow
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    #   Steps represent a sequence of tasks that will be executed as part of the job
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: install nodjs
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: install dependencies
+        run: npm ci
+
+      - name: npm run test
+        run: npm run verify
