@@ -27,5 +27,5 @@ jobs:
       - name: install dependencies
         run: npm ci
 
-      - name: npmrun test
-        run: npm verify
+      - name: npm run test
+        run: npm run verify
